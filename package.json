@@ -1,0 +1,35 @@
+{
+  "name": "ecocollecte",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EcoCollecte — application de collecte des déchets ménagers à la demande et sur abonnement, arrondissement de Yaoundé VI (Cameroun).",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter './apps/*' dev",
+    "dev:api": "pnpm --filter @ecocollecte/api dev",
+    "dev:console": "pnpm --filter @ecocollecte/console dev",
+    "dev:mobile": "pnpm --filter @ecocollecte/mobile dev",
+    "dev:mobile:collecteur": "pnpm --filter @ecocollecte/mobile dev:collecteur",
+    "dev:web": "pnpm --filter @ecocollecte/mobile dev:web",
+    "dev:web:collecteur": "pnpm --filter @ecocollecte/mobile dev:web:collecteur",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md}\"",
+    "seed": "pnpm --filter @ecocollecte/api seed",
+    "migrations": "pnpm --filter @ecocollecte/api migrations"
+  },
+  "pnpm": {
+    "overrides": {
+      "@react-navigation/native": "~7.0.14",
+      "@react-navigation/core": "~7.3.1",
+      "@react-navigation/native-stack": "~7.2.0",
+      "@react-navigation/bottom-tabs": "~7.2.0",
+      "@react-navigation/elements": "~2.2.5",
+      "@react-navigation/routers": "~7.1.2"
+    }
+  }
+}

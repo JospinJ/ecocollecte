@@ -1,0 +1,11 @@
+{
+  "name": "@ecocollecte/config",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Configurations partagées (ESLint, Prettier, TypeScript) pour tout le monorepo EcoCollecte.",
+  "files": [
+    "eslint.base.js",
+    "prettier.json",
+    "tsconfig.package.json"
+  ]
+}

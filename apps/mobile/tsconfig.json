@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@ecocollecte/contrats": ["../../packages/contrats/src/index.ts"],
+      "@ecocollecte/noyau": ["../../packages/noyau/src/index.ts"],
+      "@ecocollecte/contrats/*": ["../../packages/contrats/src/*"],
+      "@ecocollecte/noyau/*": ["../../packages/noyau/src/*"]
+    }
+  },
+  "include": ["app/**/*.ts", "app/**/*.tsx", "src/**/*.ts", "src/**/*.tsx", "app.config.ts"],
+  "exclude": ["node_modules", "android", "ios", "dist"]
+}

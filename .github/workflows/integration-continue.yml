@@ -1,0 +1,42 @@
+name: integration continue
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    name: Tests, typage et lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile=false
+
+      - name: Génération du client Prisma
+        run: pnpm --filter @ecocollecte/api prisma:generer
+        env:
+          DATABASE_URL: postgresql://ecocollecte:ecocollecte@localhost:5432/ecocollecte
+
+      - name: Tests unitaires (couverture minimale 80 % du domaine et de l'application)
+        run: pnpm test
+        env:
+          JWT_SECRET: secret-integration-continue-long-et-aleatoire
+          MODE_DEMO: 'true'
+          PASSERELLE_PAIEMENT: simulee
+
+      - name: Typage
+        run: pnpm build
+
+      - name: Lint
+        run: pnpm lint

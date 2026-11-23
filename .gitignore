@@ -1,0 +1,32 @@
+# Dépendances
+node_modules/
+.pnpm-store/
+
+# Environnement — aucune clé ni mot de passe dans le dépôt
+.env
+.env.*
+!.env.example
+
+# Builds et sorties
+dist/
+build/
+coverage/
+.next/
+.expo/
+*.tsbuildinfo
+web-build/
+
+# Natif généré par expo prebuild (régénérable à tout moment)
+apps/mobile/android/
+apps/mobile/ios/
+
+# Signature Android — ne jamais versionner
+*.keystore
+*.jks
+*.keystore.properties
+
+# Divers
+.DS_Store
+*.log
+.idea/
+.vscode/

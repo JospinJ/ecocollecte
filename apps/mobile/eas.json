@@ -1,0 +1,17 @@
+{
+  "build": {
+    "preview-menage": {
+      "android": { "buildType": "apk" },
+      "env": { "APP_VARIANT": "menage" },
+      "distribution": "internal"
+    },
+    "preview-collecteur": {
+      "android": { "buildType": "apk" },
+      "env": { "APP_VARIANT": "collecteur" },
+      "distribution": "internal"
+    },
+    "production": {
+      "android": { "buildType": "app-bundle" }
+    }
+  }
+}

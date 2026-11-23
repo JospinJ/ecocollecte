@@ -1,0 +1,36 @@
+{
+  "name": "@ecocollecte/console",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Console web EcoCollecte — espace opérateur et espace administrateur (Next.js App Router, React, TypeScript, Tailwind CSS, Recharts, MapLibre GL).",
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "demarrer": "next start -p 3001",
+    "build": "next build",
+    "lint": "next lint",
+    "test": "jest",
+    "test:couverture": "jest --coverage"
+  },
+  "dependencies": {
+    "@ecocollecte/contrats": "workspace:*",
+    "maplibre-gl": "^5.0.0",
+    "next": "^15.1.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "recharts": "^2.15.0",
+    "socket.io-client": "^4.8.1",
+    "tailwindcss": "^3.4.17",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.10.2",
+    "@types/react": "~18.3.12",
+    "@types/react-dom": "~18.3.1",
+    "autoprefixer": "^10.4.20",
+    "jest": "^29.7.0",
+    "postcss": "^8.4.49",
+    "ts-jest": "^29.2.5",
+    "typescript": "^5.7.2"
+  }
+}

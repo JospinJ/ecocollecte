@@ -1,0 +1,63 @@
+# Déploiement Render (Blueprint) — base PostgreSQL/PostGIS, API et console.
+# Mode d'emploi : docs/deploiement-render.md
+# Les secrets ne sont jamais ici : JWT_SECRET est généré par Render, la clé
+# Geoapify est demandée à la création (sync: false).
+
+databases:
+  - name: ecocollecte-base
+    plan: free
+    region: frankfurt
+    databaseName: ecocollecte
+    user: ecocollecte
+
+services:
+  # API NestJS — au démarrage : migrations, données de démonstration si la base est vide, serveur.
+  - type: web
+    name: ecocollecte-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: >-
+      npm install -g pnpm@9.15.0 &&
+      pnpm install --frozen-lockfile --filter @ecocollecte/api... &&
+      pnpm --filter @ecocollecte/api prisma:generer
+    startCommand: pnpm --filter @ecocollecte/api demarrer:production
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ecocollecte-base
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MODE_DEMO
+        value: "true"
+      - key: PASSERELLE_PAIEMENT
+        value: simulee
+      - key: SIMULATION_TAUX_ECHEC
+        value: "0"
+      - key: DELAIS_CONFIRMATION_SIMULATION_MS
+        value: "3000"
+      - key: GEOAPIFY_API_KEY
+        sync: false
+
+  # Console web Next.js (opérateur et administrateur).
+  - type: web
+    name: ecocollecte-console
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: >-
+      npm install -g pnpm@9.15.0 &&
+      pnpm install --frozen-lockfile --filter @ecocollecte/console... &&
+      pnpm --filter @ecocollecte/console build
+    startCommand: pnpm --filter @ecocollecte/console exec next start -p $PORT
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Adresse publique de l'API : à corriger si Render attribue un autre nom au service.
+      - key: NEXT_PUBLIC_API_URL
+        value: https://ecocollecte-api.onrender.com/api/v1
+      - key: NEXT_PUBLIC_GEOAPIFY_KEY
+        sync: false

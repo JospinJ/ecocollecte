@@ -1,0 +1,244 @@
+// Schéma Prisma — EcoCollecte (PostgreSQL 16 + PostGIS).
+// Les colonnes géométriques sont portées par des Json/floats et calculées par
+// la géométrie plane côté domaine ; les requêtes spatiales brutes de
+// l'exploitation passent par SQL (voir demande de PostGIS dans le README).
+// Les identifiants métier (men_*, col_*, dem_*...) sont générés par le domaine.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Utilisateur {
+  id              String   @id
+  nom             String
+  telephone       String   @unique
+  motDePasseHache String
+  role            String
+  statut          String   @default("EN_ATTENTE")
+  creeLe          DateTime @default(now())
+  prefNotification String  @default("SMS")
+  disponible       Boolean @default(false)
+  capaciteJour     Int     @default(8)
+  noteMoyenne      Float   @default(0)
+  quartierId       String?
+  raisonSociale    String?
+  quartierIds      Json?
+  niveau           String?
+}
+
+model Quartier {
+  id                  String  @id
+  nom                 String
+  limites             Json
+  ouvertAuService      Boolean @default(false)
+  paiementApresService Boolean @default(false)
+  operateurId         String?
+}
+
+model Domicile {
+  id          String  @id
+  menageId    String
+  latitude    Float
+  longitude   Float
+  precision   Float
+  repereAcces String
+  quartierId  String
+  pointRemise Json?
+}
+
+model Demande {
+  id              String    @id
+  menageId        String
+  domicileId      String
+  quartierId      String
+  type            String
+  creneauDebut    DateTime
+  creneauFin      DateTime
+  immediate       Boolean   @default(false)
+  quantiteEstimee Int
+  montant         Int       @default(0)
+  grilleVersion   Int       @default(0)
+  statut          String    @default("EN_ATTENTE")
+  diffusee        Boolean   @default(false)
+  collecteurId    String?
+  creeLe          DateTime  @default(now())
+  realiseeLe      DateTime?
+}
+
+model Formule {
+  id                String @id
+  code              String @unique
+  libelle           String
+  periodicite       String
+  collectesIncluses Int
+  prix              Int
+}
+
+model Abonnement {
+  id                 String   @id
+  menageId           String
+  domicileId         String
+  formule            Json
+  debut              DateTime
+  fin                DateTime
+  statut             String   @default("EN_ATTENTE")
+  collectesRestantes Int      @default(0)
+}
+
+model Paiement {
+  id            String   @id
+  menageId      String
+  demandeId     String?
+  abonnementId  String?
+  montant       Int
+  moyen         String
+  reference     String   @unique
+  statut        String   @default("INITIE")
+  horodatage    DateTime @default(now())
+  recu          Json?
+}
+
+model GrilleTarifaire {
+  version   Int      @id
+  dateEffet DateTime
+  active    Boolean  @default(true)
+  tarifs    Json
+}
+
+model CompteRecompense {
+  menageId    String @id
+  solde       Int    @default(0)
+  cumulTotal  Int    @default(0)
+}
+
+model OperationPoints {
+  id       String   @id
+  compteId String
+  sens     String
+  points   Int
+  motif    String
+  date     DateTime @default(now())
+}
+
+model Recompense {
+  code        String @id
+  libelle     String
+  coutPoints  Int
+  type        String
+  stock       Int    @default(0)
+}
+
+model Collecte {
+  id              String   @id
+  demandeId       String   @unique
+  collecteurId    String
+  horodatage      DateTime
+  latitude        Float
+  longitude      Float
+  precision       Float
+  quantiteReelle  Int
+  photoRef        String?
+  codeConfirmation String
+  confirmee       Boolean  @default(false)
+  aVerifier       Boolean  @default(false)
+  ecartMetres     Int      @default(0)
+}
+
+model Difficulte {
+  id           String   @id
+  demandeId    String
+  collecteurId String
+  motif        String
+  commentaire  String?
+  horodatage   DateTime
+  latitude     Float?
+  longitude    Float?
+  photoRef     String?
+}
+
+model Evaluation {
+  id         String   @id
+  collecteId String
+  menageId   String
+  note       Int
+  commentaire String?
+  date       DateTime @default(now())
+}
+
+model Passage {
+  id           String   @id
+  quartierId   String
+  date         DateTime
+  plage        String
+  statut       String   @default("PLANIFIE")
+  collecteurIds Json
+  arrets       Json
+}
+
+model InscriptionPassage {
+  menageId   String
+  passageId  String
+  date       DateTime @default(now())
+
+  @@id([menageId, passageId])
+}
+
+model ZoneDemandee {
+  id         String   @id
+  latitude   Float?
+  longitude  Float?
+  quartierId String?
+  horodatage DateTime @default(now())
+  traitee    Boolean  @default(false)
+}
+
+model JournalAudit {
+  id           String   @id
+  acteurId     String
+  acteurNom    String
+  action       String
+  cible        String
+  valeurAvant  String?
+  valeurApres  String?
+  horodatage   DateTime @default(now())
+}
+
+model Notification {
+  id           String   @id
+  destinataire String
+  canal        String
+  message      String
+  emisLe       DateTime @default(now())
+}
+
+model Parametre {
+  cle    String @id
+  valeur Json
+}
+
+model Sauvegarde {
+  id      String   @id
+  emisLe  DateTime @default(now())
+  tailleMo Float   @default(0)
+  statut  String   @default("TERMINEE")
+}
+
+model OperationTraitee {
+  cle         String   @id
+  statut      String
+  idObjet     String?
+  horodatage  DateTime @default(now())
+}
+
+model Arbitrage {
+  cle               String   @id
+  demandeId         String
+  motif             String
+  horodatageSaisie  DateTime
+  statut            String   @default("OUVERT")
+}

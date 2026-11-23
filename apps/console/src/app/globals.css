@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------------- */
+/* Console EcoCollecte — fond clair sobre, en-tête sombre bleu #1F4E79,       */
+/* vert #2E7D32 pour les succès, ambre #F59E0B pour les attentes.            */
+/* ------------------------------------------------------------------------- */
+
+@layer base {
+  body {
+    @apply bg-slate-100 text-slate-800 antialiased;
+  }
+}
+
+@layer components {
+  /* Conteneurs */
+  .carte {
+    @apply rounded-lg border border-slate-200 bg-white shadow-carte;
+  }
+
+  /* Titres */
+  .titre-page {
+    @apply text-xl font-semibold text-primaire-800;
+  }
+  .titre-section {
+    @apply text-base font-semibold text-primaire-800;
+  }
+
+  /* Boutons */
+  .btn-primaire {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-primaire-700 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-primaire-800 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondaire {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-secondaire-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-secondaire-700 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-avertissement {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-accent-500 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-600 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-red-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-neutre {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* Formulaires */
+  .champ {
+    @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-primaire-500 focus:outline-none focus:ring-1 focus:ring-primaire-500 disabled:bg-slate-100;
+  }
+  .etiquette {
+    @apply mb-1 block text-sm font-medium text-slate-700;
+  }
+  .aide {
+    @apply mt-1 block text-xs text-slate-500;
+  }
+
+  /* Badges et listes */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  .liste-simple {
+    @apply divide-y divide-slate-100 rounded-lg border border-slate-200 bg-white;
+  }
+}
+
+/* Point de repère posé sur la carte (marqueurs MapLibre). */
+.ecocollecte-point {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.5);
+  cursor: pointer;
+}
+
+/* Mode tracé des limites de quartier : curseur en croix. */
+.ecocollecte-trace .maplibregl-canvas-container canvas {
+  cursor: crosshair;
+}
